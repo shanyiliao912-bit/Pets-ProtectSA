@@ -115,6 +115,11 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('blog')} className="hover:text-white transition-colors">
+                  Foster Blog &amp; Guide
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('apply')} className="hover:text-white transition-colors font-semibold text-[#F4A261]">
                   Apply to Foster
                 </button>

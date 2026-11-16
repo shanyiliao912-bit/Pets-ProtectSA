@@ -7,6 +7,7 @@ import { HowItWorksPage } from './components/pages/HowItWorksPage';
 import { MatchQuizPage } from './components/pages/MatchQuizPage';
 import { OutdoorVolunteeringPage } from './components/pages/OutdoorVolunteeringPage';
 import { FosterStoriesPage } from './components/pages/FosterStoriesPage';
+import { BlogPage } from './components/pages/BlogPage';
 import { ApplyPage } from './components/pages/ApplyPage';
 import { EligibilityModal } from './components/EligibilityModal';
 import { ShelterDirectoryModal } from './components/ShelterDirectoryModal';
@@ -24,7 +25,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = ['home', 'how-it-works', 'quiz', 'outdoor', 'stories', 'apply'];
+      const validPages: PageId[] = ['home', 'how-it-works', 'quiz', 'outdoor', 'stories', 'blog', 'apply'];
       if (validPages.includes(hash)) {
         setActivePage(hash);
       }
@@ -96,6 +97,13 @@ export default function App() {
           <FosterStoriesPage
             onNavigate={navigateTo}
             onOpenContact={() => setContactOpen(true)}
+          />
+        )}
+
+        {activePage === 'blog' && (
+          <BlogPage
+            onNavigate={navigateTo}
+            onOpenShelters={() => setSheltersOpen(true)}
           />
         )}
 

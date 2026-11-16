@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'how-it-works' | 'quiz' | 'outdoor' | 'stories' | 'apply';
+export type PageId = 'home' | 'how-it-works' | 'quiz' | 'outdoor' | 'stories' | 'blog' | 'apply';
 
 export interface ShelterPartner {
   id: string;

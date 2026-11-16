@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Sparkles, HeartHandshake, Compass, FileText, CheckCircle, Home, Calendar } from 'lucide-react';
+import { Menu, X, Sparkles, HeartHandshake, Compass, FileText, Home, BookOpen } from 'lucide-react';
 import { PageId } from '../types';
 
 interface Props {
@@ -65,7 +65,7 @@ export const Navbar: React.FC<Props> = ({
           </button>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-stone-700" aria-label="Main Navigation">
             <button
               onClick={() => handleNavClick('home')}
               className={`hover:text-[#5E8B60] transition-colors whitespace-nowrap shrink-0 py-1 ${
@@ -105,6 +105,14 @@ export const Navbar: React.FC<Props> = ({
               }`}
             >
               Stories & Reviews
+            </button>
+            <button
+              onClick={() => handleNavClick('blog')}
+              className={`hover:text-[#5E8B60] transition-colors whitespace-nowrap shrink-0 py-1 ${
+                activePage === 'blog' ? 'text-[#5E8B60] font-bold border-b-2 border-[#5E8B60]' : ''
+              }`}
+            >
+              Blog
             </button>
           </nav>
 
@@ -173,6 +181,15 @@ export const Navbar: React.FC<Props> = ({
               }`}
             >
               Foster Stories & Reviews
+            </button>
+            <button
+              onClick={() => handleNavClick('blog')}
+              className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-between ${
+                activePage === 'blog' ? 'bg-[#5E8B60]/10 text-[#5E8B60]' : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <span>Foster Blog & Guide</span>
+              <BookOpen className="w-4 h-4 text-[#5E8B60]" />
             </button>
             <button
               onClick={() => handleNavClick('apply')}
@@ -244,6 +261,15 @@ export const Navbar: React.FC<Props> = ({
         >
           <FileText className="w-4 h-4 mb-0.5" />
           <span>Stories</span>
+        </button>
+        <button
+          onClick={() => handleNavClick('blog')}
+          className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${
+            activePage === 'blog' ? 'text-[#5E8B60]' : 'text-stone-500'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 mb-0.5" />
+          <span>Blog</span>
         </button>
         <button
           onClick={() => handleNavClick('apply')}
