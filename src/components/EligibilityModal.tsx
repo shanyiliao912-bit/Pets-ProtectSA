@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, ShieldCheck, Heart, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, ShieldCheck, Heart, ArrowRight, RotateCcw } from 'lucide-react';
 import { PageId } from '../types';
 
 interface Props {
@@ -19,6 +19,28 @@ export const EligibilityModal: React.FC<Props> = ({ isOpen, onClose, onNavigate 
 
   if (!isOpen) return null;
 
+  const isEligible = answers.isResident && answers.isOver18 && answers.canProvideSpace;
+
+  const ineligibilityReasons: { title: string; detail: string }[] = [];
+  if (!answers.isResident) {
+    ineligibilityReasons.push({
+      title: 'South Australia Residency Required',
+      detail: 'Our partner shelters only place animals with foster carers located within Greater Adelaide and South Australia.',
+    });
+  }
+  if (!answers.isOver18) {
+    ineligibilityReasons.push({
+      title: 'Must Be 18 Years or Older',
+      detail: 'Primary foster carers must be at least 18 years old to sign shelter care agreements. If you are under 18, a parent or guardian must apply on your household’s behalf.',
+    });
+  }
+  if (!answers.canProvideSpace) {
+    ineligibilityReasons.push({
+      title: 'Safe Indoor Space Required',
+      detail: 'Short-term foster pets need a secure, calm indoor area for at least 48 hours to safely rest and decompress.',
+    });
+  }
+
   const handleReset = () => {
     setStep(1);
     onClose();
@@ -27,7 +49,7 @@ export const EligibilityModal: React.FC<Props> = ({ isOpen, onClose, onNavigate 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
       <div 
-        className="relative w-full max-w-lg bg-[#FFF9F2] rounded-2xl border border-stone-200 shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#FFF9F2] rounded-2xl border border-stone-200 shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
@@ -118,7 +140,7 @@ export const EligibilityModal: React.FC<Props> = ({ isOpen, onClose, onNavigate 
           </div>
         )}
 
-        {step === 2 && (
+        {step === 2 && isEligible && (
           <div className="text-center py-2 space-y-4">
             <div className="w-16 h-16 mx-auto bg-[#5E8B60]/10 rounded-full flex items-center justify-center text-[#5E8B60]">
               <CheckCircle2 className="w-10 h-10" />
@@ -165,6 +187,53 @@ export const EligibilityModal: React.FC<Props> = ({ isOpen, onClose, onNavigate 
                 className="flex-1 py-2.5 px-4 bg-[#F4A261] hover:bg-[#e76f51] text-white text-xs font-bold rounded-lg transition-colors"
               >
                 Apply Directly
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && !isEligible && (
+          <div className="text-center py-2 space-y-4">
+            <div className="w-16 h-16 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-[#E76F51]">
+              <AlertCircle className="w-10 h-10" />
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-xs font-bold text-[#E76F51] uppercase tracking-wide">Result: Not Eligible Yet</span>
+              <h4 className="text-xl font-bold text-[#333333]">You Do Not Currently Qualify to Foster</h4>
+              <p className="text-xs text-stone-600 max-w-sm mx-auto">
+                To ensure the safety and wellbeing of rescue animals, all SA foster carers must meet our three core requirements (18+ years old, SA resident, and able to provide a safe indoor space for at least 48 hours).
+              </p>
+            </div>
+
+            <div className="text-left bg-white p-4 rounded-xl border border-stone-200 text-xs space-y-3 text-stone-700">
+              {ineligibilityReasons.map((reason, idx) => (
+                <div key={idx} className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#E76F51] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-[#333333]">{reason.title}</p>
+                    <p className="text-stone-600 mt-0.5">{reason.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2 pt-2">
+              <button
+                onClick={() => setStep(1)}
+                className="flex-1 py-2.5 px-4 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Update My Answers
+              </button>
+              <button
+                onClick={() => {
+                  handleReset();
+                  onNavigate('how-it-works');
+                }}
+                className="flex-1 py-2.5 px-4 bg-[#5E8B60] hover:bg-[#3F6341] text-white text-xs font-bold rounded-lg transition-colors"
+              >
+                Read Foster Guidelines
               </button>
             </div>
           </div>
