@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, MapPin, Phone, Mail, ExternalLink, AlertTriangle, Clock } from 'lucide-react';
+import { X, MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
 import { ADELAIDE_SHELTERS } from '../data/campaignData';
 
 interface Props {
@@ -32,10 +32,10 @@ export const ShelterDirectoryModal: React.FC<Props> = ({ isOpen, onClose, onAppl
         </div>
 
         <h3 className="text-2xl font-bold text-[#333333] mb-2 font-display">
-          Adelaide Partner Shelter Directory
+          SA Shelters (examples – not affiliated)
         </h3>
         <p className="text-sm text-stone-600 mb-6">
-          Contact our vetted partner shelters directly for emergency foster intakes, weekend pick-ups, or supply collections.
+          Listed for reference only. These organisations are not partners of this student project.
         </p>
 
         <div className="space-y-4">
@@ -49,23 +49,12 @@ export const ShelterDirectoryModal: React.FC<Props> = ({ isOpen, onClose, onAppl
                   <h4 className="font-bold text-base text-[#333333]">{shelter.name}</h4>
                   <p className="text-xs text-stone-500">{shelter.suburb}, SA · {shelter.address}</p>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                    shelter.capacityStatus === 'Critical'
-                      ? 'bg-red-100 text-red-800 border border-red-200'
-                      : 'bg-amber-100 text-amber-800 border border-amber-200'
-                  }`}>
-                    <AlertTriangle className="w-3 h-3" />
-                    {shelter.capacityStatus} Capacity
-                  </span>
-                </div>
               </div>
 
               <p className="text-xs text-stone-600 mb-3">{shelter.description}</p>
 
               <div className="mb-3 p-2.5 bg-[#FFF9F2] rounded-lg border border-stone-200/60">
-                <p className="text-[11px] font-semibold text-[#5E8B60] uppercase tracking-wider mb-1">Current Urgent Placements Needed:</p>
+                <p className="text-[11px] font-semibold text-[#5E8B60] uppercase tracking-wider mb-1">Example Foster Areas:</p>
                 <div className="flex flex-wrap gap-1.5">
                   {shelter.urgentNeeds.map((need, idx) => (
                     <span key={idx} className="text-xs text-stone-700 bg-white px-2 py-0.5 rounded border border-stone-200">
@@ -77,14 +66,14 @@ export const ShelterDirectoryModal: React.FC<Props> = ({ isOpen, onClose, onAppl
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100 text-xs">
                 <div className="flex flex-wrap items-center gap-4 text-stone-600">
-                  <a href={`tel:${shelter.phone.replace(/[^0-9]/g, '')}`} className="flex items-center gap-1.5 hover:text-[#5E8B60] font-semibold">
+                  <span className="flex items-center gap-1.5 font-semibold">
                     <Phone className="w-3.5 h-3.5 text-[#5E8B60]" />
                     {shelter.phone}
-                  </a>
-                  <a href={`mailto:${shelter.fosterEmail}`} className="flex items-center gap-1.5 hover:text-[#5E8B60]">
+                  </span>
+                  <span className="flex items-center gap-1.5">
                     <Mail className="w-3.5 h-3.5 text-stone-400" />
                     {shelter.fosterEmail}
-                  </a>
+                  </span>
                 </div>
 
                 {onApplyForShelter && (

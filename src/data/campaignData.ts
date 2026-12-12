@@ -7,11 +7,11 @@ export const ADELAIDE_SHELTERS: ShelterPartner[] = [
     shortName: 'AWL SA',
     suburb: 'Wingfield',
     address: '1-19 Cormack Road, Wingfield SA 5013',
-    phone: '(08) 8348 1300',
-    fosterEmail: 'foster@awl.org.au',
+    phone: '[CONTACT_PHONE]',
+    fosterEmail: '[CONTACT_EMAIL]',
     urgentNeeds: ['Large dog weekend respite', 'Kitten nursery foster', 'Post-surgery quiet homes'],
     capacityStatus: 'Critical',
-    description: 'South Australia’s premier animal welfare centre caring for over 4,000 lost and abandoned pets every year.',
+    description: 'South Australian animal welfare organisation caring for lost and abandoned pets.',
     website: 'https://awl.org.au'
   },
   {
@@ -20,8 +20,8 @@ export const ADELAIDE_SHELTERS: ShelterPartner[] = [
     shortName: 'RSPCA SA',
     suburb: 'O’Halloran Hill',
     address: 'Samstag Animal Care Campus, Majors Road, O’Halloran Hill SA 5158',
-    phone: '1300 477 722',
-    fosterEmail: 'fostercare@rspcasa.org.au',
+    phone: '[CONTACT_PHONE]',
+    fosterEmail: '[CONTACT_EMAIL]',
     urgentNeeds: ['Working dog breeds respite', 'Senior cats', '48-hour decompression care'],
     capacityStatus: 'High',
     description: 'Dedicated to preventing animal cruelty and finding safe temporary and permanent homes across SA.',
@@ -33,11 +33,11 @@ export const ADELAIDE_SHELTERS: ShelterPartner[] = [
     shortName: 'SADR',
     suburb: 'Adelaide Metro Hub',
     address: 'Mobile Rescue Network & Adelaide Adoption Days',
-    phone: '0408 812 770',
-    fosterEmail: 'volunteer@sadogrescue.com',
+    phone: '[CONTACT_PHONE]',
+    fosterEmail: '[CONTACT_EMAIL]',
     urgentNeeds: ['Urgent pound rescue dogs', 'Puppy pairs', 'Patience with timid rescues'],
     capacityStatus: 'Critical',
-    description: '100% foster-based charity rescuing abandoned dogs and cats from regional councils and pounds across SA.',
+    description: 'Foster-based charity rescuing abandoned dogs and cats from regional councils and pounds across SA.',
     website: 'https://sadogrescue.com'
   },
   {
@@ -46,11 +46,11 @@ export const ADELAIDE_SHELTERS: ShelterPartner[] = [
     shortName: 'CAF SA',
     suburb: 'Findon',
     address: 'Findon Veterinary Foster Network, SA 5023',
-    phone: '0421 959 514',
-    fosterEmail: 'foster@cafoundation.org.au',
+    phone: '[CONTACT_PHONE]',
+    fosterEmail: '[CONTACT_EMAIL]',
     urgentNeeds: ['Apartment-friendly indoor cats', 'Mother cats & neonatal litters'],
     capacityStatus: 'High',
-    description: 'Specialised no-kill rescue dedicated to giving South Australian cats second chances through home-based foster care.',
+    description: 'Specialised rescue dedicated to giving South Australian cats second chances through home-based foster care.',
     website: 'https://cafoundation.org.au'
   }
 ];

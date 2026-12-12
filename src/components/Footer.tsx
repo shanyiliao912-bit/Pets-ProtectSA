@@ -129,7 +129,7 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
 
           {/* Partner Shelters */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#3F6341] mb-4">SA Shelters</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#3F6341] mb-4">SA Shelters (examples – not affiliated)</h4>
             <ul className="space-y-2.5 text-sm text-stone-700">
               <li>
                 <button onClick={onOpenShelters} className="hover:text-[#3F6341] hover:underline transition-colors text-left">
@@ -157,6 +157,9 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
                 </button>
               </li>
             </ul>
+            <p className="text-[11px] text-stone-500 mt-3 leading-relaxed">
+              Listed for reference only. These organisations are not partners of this student project.
+            </p>
           </div>
 
           {/* Contact & Support */}
@@ -169,11 +172,11 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#5E8B60] shrink-0" />
-                <span>Foster Line: 1300 477 722</span>
+                <span>Phone: [CONTACT_PHONE]</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#5E8B60] shrink-0" />
-                <span>team@petsandprotectsa.org.au</span>
+                <span>[CONTACT_EMAIL]</span>
               </li>
               <li>
                 <button

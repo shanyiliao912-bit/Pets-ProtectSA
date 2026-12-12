@@ -93,7 +93,7 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   <input
                     required
                     type="email"
-                    placeholder="liam@example.com.au"
+                    placeholder="[CONTACT_EMAIL]"
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-3.5 py-2 text-sm bg-white rounded-lg border border-stone-200 focus:outline-hidden focus:border-[#5E8B60] focus:ring-1 focus:ring-[#5E8B60]"
@@ -103,7 +103,7 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   <label className="block text-xs font-semibold text-stone-700 mb-1">Mobile</label>
                   <input
                     type="tel"
-                    placeholder="0400 000 000"
+                    placeholder="[CONTACT_PHONE]"
                     value={formData.phone}
                     onChange={e => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-3.5 py-2 text-sm bg-white rounded-lg border border-stone-200 focus:outline-hidden focus:border-[#5E8B60] focus:ring-1 focus:ring-[#5E8B60]"
@@ -161,11 +161,11 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="pt-3 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500">
                 <span className="flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5 text-[#5E8B60]" />
-                  Adelaide Helpline: 1300 477 722
+                  Phone: [CONTACT_PHONE]
                 </span>
                 <span className="flex items-center gap-1">
                   <Mail className="w-3.5 h-3.5 text-[#5E8B60]" />
-                  team@petsandprotectsa.org.au
+                  [CONTACT_EMAIL]
                 </span>
               </div>
             </form>
