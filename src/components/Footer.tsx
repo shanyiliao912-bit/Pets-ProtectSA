@@ -172,11 +172,11 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#5E8B60] shrink-0" />
-                <span>Phone: [CONTACT_PHONE]</span>
+                <span>Foster Line: 1300 477 722</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#5E8B60] shrink-0" />
-                <span>[CONTACT_EMAIL]</span>
+                <span>team@petsandprotectsa.org.au</span>
               </li>
               <li>
                 <button

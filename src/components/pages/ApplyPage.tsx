@@ -194,7 +194,7 @@ export const ApplyPage: React.FC<Props> = ({
                 <input
                   required
                   type="email"
-                  placeholder="[CONTACT_EMAIL]"
+                  placeholder="sarah@example.com.au"
                   value={formData.email}
                   onChange={e => setFormData({ ...formData, email: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 bg-[#FFF9F2] focus:outline-hidden focus:border-[#5E8B60]"
@@ -206,7 +206,7 @@ export const ApplyPage: React.FC<Props> = ({
                 <input
                   required
                   type="tel"
-                  placeholder="[CONTACT_PHONE]"
+                  placeholder="0400 123 456"
                   value={formData.phone}
                   onChange={e => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 bg-[#FFF9F2] focus:outline-hidden focus:border-[#5E8B60]"

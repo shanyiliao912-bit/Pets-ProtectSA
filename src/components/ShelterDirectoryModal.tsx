@@ -66,14 +66,14 @@ export const ShelterDirectoryModal: React.FC<Props> = ({ isOpen, onClose, onAppl
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100 text-xs">
                 <div className="flex flex-wrap items-center gap-4 text-stone-600">
-                  <span className="flex items-center gap-1.5 font-semibold">
+                  <a href={`tel:${shelter.phone.replace(/[^0-9]/g, '')}`} className="flex items-center gap-1.5 hover:text-[#5E8B60] font-semibold">
                     <Phone className="w-3.5 h-3.5 text-[#5E8B60]" />
                     {shelter.phone}
-                  </span>
-                  <span className="flex items-center gap-1.5">
+                  </a>
+                  <a href={`mailto:${shelter.fosterEmail}`} className="flex items-center gap-1.5 hover:text-[#5E8B60]">
                     <Mail className="w-3.5 h-3.5 text-stone-400" />
                     {shelter.fosterEmail}
-                  </span>
+                  </a>
                 </div>
 
                 {onApplyForShelter && (
