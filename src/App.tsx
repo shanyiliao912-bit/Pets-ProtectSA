@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { PageId } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -12,11 +12,29 @@ import { EligibilityModal } from './components/EligibilityModal';
 import { ShelterDirectoryModal } from './components/ShelterDirectoryModal';
 import { ContactModal } from './components/ContactModal';
 
+const PAGE_TITLES: Record<PageId, string> = {
+  home: 'Home',
+  'how-it-works': 'How It Works',
+  quiz: 'Match Quiz',
+  outdoor: 'Outdoor & Volunteering',
+  stories: 'Stories',
+  blog: 'Blog',
+  apply: 'Apply to Foster',
+};
+
+const getInitialPage = (): PageId => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash === 'apply') return 'home';
+  const validPages: PageId[] = ['home', 'how-it-works', 'quiz', 'outdoor', 'stories', 'blog'];
+  return validPages.includes(hash as PageId) ? (hash as PageId) : 'home';
+};
+
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>('home');
+  const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
   const [sheltersOpen, setSheltersOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const previousPageRef = useRef<PageId>(activePage);
 
   const scrollToApplySection = useCallback(() => {
     requestAnimationFrame(() => {
@@ -45,10 +63,25 @@ export default function App() {
       }
     };
 
-    handleHashChange();
+    if (window.location.hash === '#apply') {
+      scrollToApplySection();
+    }
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [scrollToApplySection]);
+
+  // Track SPA page navigation in GA4 without sending a duplicate page_view on initial load
+  useEffect(() => {
+    if (previousPageRef.current === activePage) return;
+    previousPageRef.current = activePage;
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: PAGE_TITLES[activePage],
+        page_location: window.location.href,
+      });
+    }
+  }, [activePage]);
 
   const navigateTo = (page: PageId) => {
     if (page === 'apply') {
