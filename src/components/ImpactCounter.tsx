@@ -44,14 +44,14 @@ export const ImpactCounter: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold mb-2">
               <TrendingUp className="w-3.5 h-3.5 text-[#F4A261]" />
-              <span>Real-Time Adelaide Impact Counter</span>
+              <span>Illustrative figures – concept website</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#FFF9F2]">
               South Australia Shelter Relief Scoreboard
             </h3>
           </div>
           <span className="text-xs text-white/80 max-w-xs sm:text-right">
-            Updated weekly in collaboration with AWL SA, RSPCA SA & local rescue networks.
+            Illustrative figures – concept website. Shown as an example of potential foster impact.
           </span>
         </div>
 
@@ -86,7 +86,7 @@ export const ImpactCounter: React.FC = () => {
               94.2%
             </span>
             <p className="text-xs sm:text-sm font-semibold text-white/90 mt-1">Forever Adoption Rate</p>
-            <p className="text-[11px] text-white/70 mt-0.5">Fostered pets find homes 3x faster</p>
+            <p className="text-[11px] text-white/70 mt-0.5">Illustrative figures – concept website</p>
           </div>
         </div>
 
@@ -96,10 +96,10 @@ export const ImpactCounter: React.FC = () => {
             <div>
               <h4 className="text-base sm:text-lg font-bold text-white font-display flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#F4A261]" />
-                Calculate Your Personal Foster Impact
+                Calculate Your Personal Foster Impact (Illustrative Example)
               </h4>
               <p className="text-xs text-white/80">
-                Choose how much time you can spare to see what a difference you make.
+                Choose a foster duration to view illustrative concept figures for a placement.
               </p>
             </div>
 

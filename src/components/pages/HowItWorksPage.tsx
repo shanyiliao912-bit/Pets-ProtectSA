@@ -96,7 +96,7 @@ export const HowItWorksPage: React.FC<Props> = ({ onNavigate, onOpenContact }) =
             </div>
             <h3 className="font-bold text-base text-[#333333]">Return or Adopt</h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Return on Monday morning with your notes. Or, if you can’t bear to say goodbye, adopt with carer priority!
+              Return on Monday morning with your notes. Or, if it feels like a match, you may be able to apply to adopt!
             </p>
           </div>
         </div>
@@ -366,7 +366,7 @@ export const HowItWorksPage: React.FC<Props> = ({ onNavigate, onOpenContact }) =
         </div>
       </section>
 
-      {/* 24/7 Shelter Support & Cost-Free Guarantee */}
+      {/* Carer Support & Cost-Free Guarantee */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="p-6 bg-white rounded-2xl border border-stone-200 shadow-xs">
           <PackageCheck className="w-8 h-8 text-[#5E8B60] mb-3" />
@@ -378,9 +378,9 @@ export const HowItWorksPage: React.FC<Props> = ({ onNavigate, onOpenContact }) =
 
         <div className="p-6 bg-white rounded-2xl border border-stone-200 shadow-xs">
           <PhoneCall className="w-8 h-8 text-[#F4A261] mb-3" />
-          <h3 className="font-bold text-base text-[#333333] mb-2 font-display">24/7 Carer Emergency Helpline</h3>
+          <h3 className="font-bold text-base text-[#333333] mb-2 font-display">Dedicated Foster Support</h3>
           <p className="text-xs text-stone-600 leading-relaxed">
-            Never feel stranded. Every registered foster carer has direct phone access to Adelaide vet coordinators and behavioral staff for any queries day or night.
+            Our team supports you during your foster. Registered carers receive guidance from shelter coordinators and behavioral staff throughout their placement.
           </p>
         </div>
 

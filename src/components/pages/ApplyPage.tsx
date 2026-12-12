@@ -141,8 +141,8 @@ export const ApplyPage: React.FC<Props> = ({
                   3
                 </div>
                 <div>
-                  <strong className="text-stone-800">24/7 Carer Support:</strong>
-                  <p>You’ll receive a dedicated SMS link with emergency numbers, training tips, and dog park recommendations.</p>
+                  <strong className="text-stone-800">Carer Support:</strong>
+                  <p>Our team supports you during your foster, with helpful training tips and local dog park recommendations.</p>
                 </div>
               </div>
             </div>
@@ -404,7 +404,7 @@ export const ApplyPage: React.FC<Props> = ({
                 className="mt-0.5 rounded text-[#5E8B60] focus:ring-[#5E8B60]"
               />
               <span>
-                I agree to provide a safe, loving temporary environment for my foster pet in South Australia. I understand that food, equipment, and vet care are 100% provided by the shelter, and that I have access to 24/7 coordinator support.
+                I agree to provide a safe, loving temporary environment for my foster pet in South Australia. I understand that food, supplies and vet care are covered by our partner shelters, and that our team supports you during your foster.
               </span>
             </label>
 

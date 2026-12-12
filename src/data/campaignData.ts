@@ -73,7 +73,7 @@ export const FOSTER_STORIES: FosterStory[] = [
     image: '', // Will be mapped to generated photo
     metrics: {
       shelterDaysAvoided: 4,
-      healthImprovement: 'Cortisol stress dropped by 65%',
+      healthImprovement: 'Settled calmly in a quiet home',
       adoptionOutcome: 'Adopted by a family in Stirling'
     }
   },
@@ -109,7 +109,7 @@ export const FOSTER_STORIES: FosterStory[] = [
     fosterDuration: '10 Days Student Break',
     category: 'Weekend',
     quote: 'Fostering over university mid-sem break gave me study companions without worrying about what happens when exams end. The shelter even gave me litter and food trays.',
-    fullStory: 'These two timid ginger brothers arrived during peak kitten season when Adelaide shelters were at 120% capacity. Chloe hosted them in her sunlit spare room. After 48 hours of gentle play with cardboard boxes and soft blankets, both were purring on her lap.',
+    fullStory: 'These two timid ginger brothers arrived during busy kitten season when shelters needed extra temporary foster homes. Chloe hosted them in her sunlit spare room. After 48 hours of gentle play with cardboard boxes and soft blankets, both were purring on her lap.',
     beforeStatus: 'Hissing behind shelter cubby, frightened of sudden movements',
     afterStatus: 'Confident lap cats, sociable, eager for head scratches',
     image: '',
@@ -331,11 +331,11 @@ export const FAQ_LIST = [
   },
   {
     q: 'What happens if I get attached and want to adopt?',
-    a: 'This is affectionately known as "foster failing", and we celebrate it! Foster carers always get first priority to formally adopt their foster pet before they are listed publicly.'
+    a: 'This is affectionately known as "foster failing", and foster carers may be able to apply to adopt their foster pet before public adoption listings.'
   },
   {
     q: 'What if the pet isn’t the right fit or an emergency arises?',
-    a: 'You are never trapped. Every foster carer has access to a 24/7 shelter emergency support line. If a placement does not work out or your circumstances suddenly change, partner shelters arrange a swift, guilt-free return or transfer to another carer.'
+    a: 'You are never trapped. Our team supports you during your foster. If a placement does not work out or your circumstances suddenly change, partner shelters arrange a swift, guilt-free return or transfer to another carer.'
   }
 ];
 

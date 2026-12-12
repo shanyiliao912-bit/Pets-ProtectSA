@@ -72,41 +72,41 @@ export const FosterStoriesPage: React.FC<Props> = ({ onNavigate, onOpenContact }
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">
-          Verified Adelaide Testimonials
+          Example Foster Stories
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#333333] font-display">
           Foster Stories & Community Reviews
         </h1>
         <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-          See the tangible transformations that happen when South Australian locals open their doors for just a few days. Real people, real pets, and lives changed forever.
+          Explore illustrative examples showing how opening your home for a short-term stay can help shelter pets decompress and settle in South Australia.
         </p>
       </div>
 
-      {/* Community Rating Scoreboard */}
+      {/* Illustrative Highlights Overview */}
       <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
           <div className="text-center md:border-r border-stone-200 md:pr-6">
-            <span className="text-4xl font-extrabold text-[#333333] font-display">4.9</span>
-            <div className="flex justify-center gap-1 text-[#F4A261] my-1">
+            <span className="text-lg font-extrabold text-[#333333] font-display block">Concept Overview</span>
+            <div className="flex justify-center gap-1 text-[#F4A261] my-2">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-current" />
               ))}
             </div>
-            <p className="text-xs text-stone-500 font-medium">From 420+ Adelaide Foster Carers</p>
+            <p className="text-xs text-stone-500 font-medium">Illustrative example highlights</p>
           </div>
 
           <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-stone-600">
             <div className="p-3 bg-[#FFF9F2] rounded-xl border border-stone-200">
-              <span className="font-bold text-[#5E8B60] block mb-0.5">100% Zero-Cost Rating</span>
-              <p>Carers consistently report no hidden expenses. Food, vet care, and equipment were always fully provided.</p>
+              <span className="font-bold text-[#5E8B60] block mb-0.5">Supplies Covered</span>
+              <p>Food, supplies and vet care are covered by our partner shelters during each placement.</p>
             </div>
             <div className="p-3 bg-[#FFF9F2] rounded-xl border border-stone-200">
-              <span className="font-bold text-[#5E8B60] block mb-0.5">Prompt Shelter Support</span>
-              <p>98% of foster carers felt thoroughly supported with 24/7 emergency coordinator backup and behavioral advice.</p>
+              <span className="font-bold text-[#5E8B60] block mb-0.5">Ongoing Support</span>
+              <p>Our team supports you during your foster with practical guidance and check-ins.</p>
             </div>
             <div className="p-3 bg-[#FFF9F2] rounded-xl border border-stone-200">
-              <span className="font-bold text-[#5E8B60] block mb-0.5">Emotional Reward</span>
-              <p>94% of carers said short-term fostering significantly improved their mental health and weekend happiness.</p>
+              <span className="font-bold text-[#5E8B60] block mb-0.5">Meaningful Break</span>
+              <p>Short-term stays give shelter pets calm rest while letting carers enjoy flexible companionship.</p>
             </div>
           </div>
         </div>
@@ -174,6 +174,9 @@ export const FosterStoriesPage: React.FC<Props> = ({ onNavigate, onOpenContact }
               "{activeStory.quote}"
               <span className="block mt-1 font-bold text-stone-900 not-italic">
                 — {activeStory.carerName}, {activeStory.suburb} ({activeStory.fosterDuration})
+              </span>
+              <span className="block mt-1 text-[10px] font-medium text-stone-500 not-italic">
+                Illustrative example
               </span>
             </div>
           </div>
@@ -262,6 +265,9 @@ export const FosterStoriesPage: React.FC<Props> = ({ onNavigate, onOpenContact }
                 <p className="text-xs text-stone-600 leading-relaxed">
                   {story.fullStory}
                 </p>
+                <span className="inline-block text-[11px] font-medium text-stone-500">
+                  Illustrative example
+                </span>
               </div>
 
               <div className="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
@@ -283,12 +289,12 @@ export const FosterStoriesPage: React.FC<Props> = ({ onNavigate, onOpenContact }
       {/* Simulated Social Media Feed (#PetsAndProtectSA) */}
       <section className="bg-stone-50 rounded-3xl p-6 sm:p-10 border border-stone-200 space-y-8">
         <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">Live Adelaide Community</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">Example Community Feed</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#333333] font-display">
             Tagged #PetsAndProtectSA
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            Adelaide foster carers share their weekend adventures, beach walks, and cozy sofa moments.
+            Illustrative community posts showing weekend adventures, beach walks, and cozy sofa moments.
           </p>
         </div>
 
@@ -323,6 +329,9 @@ export const FosterStoriesPage: React.FC<Props> = ({ onNavigate, onOpenContact }
                     <p className="text-xs text-stone-700 leading-relaxed">
                       {post.caption}
                     </p>
+                    <span className="block text-[10px] font-medium text-stone-400">
+                      Illustrative example
+                    </span>
                   </div>
                 </div>
 

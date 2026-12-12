@@ -62,7 +62,7 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
                 </form>
               )}
               <p className="text-[11px] text-white/80 mt-2">
-                Join 1,840+ Adelaide locals helping save shelter animals one weekend at a time.
+                Receive weekend foster updates and Adelaide walking guides.
               </p>
             </div>
           </div>
@@ -213,9 +213,14 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenShelters, onOpenCont
             </div>
           </div>
 
-          <p className="text-[11px] text-stone-600 leading-relaxed md:text-right md:max-w-lg shrink-0">
-            This website is a student-created prototype developed for an academic assessment at Flinders University. The business, products and services presented are fictional and are not available for purchase or commercial engagement. This website is intended for educational purposes only.
-          </p>
+          <div className="text-[11px] text-stone-600 leading-relaxed md:text-right md:max-w-lg shrink-0 space-y-1">
+            <p className="font-semibold text-[#333333]">
+              Pets &amp; Protect SA is a student concept website created for a university assessment.
+            </p>
+            <p>
+              This website is a student-created prototype developed for an academic assessment at Flinders University. The business, products and services presented are fictional and are not available for purchase or commercial engagement. This website is intended for educational purposes only.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

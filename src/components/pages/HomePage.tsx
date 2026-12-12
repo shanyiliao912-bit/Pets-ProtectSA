@@ -5,6 +5,12 @@ import { FOSTER_STORIES, ADELAIDE_SHELTERS, FAQ_LIST } from '../../data/campaign
 import { CAMPAIGN_IMAGES } from '../../assets/images';
 import { ImpactCounter } from '../ImpactCounter';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 interface Props {
   onNavigate: (page: PageId) => void;
   onOpenEligibility: () => void;
@@ -17,12 +23,21 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
     email: '',
     suburb: '',
     hasDog: 'yes',
-    fosterLength: '48-hour weekend',
+    fosterLength: '48_hour_weekend' as '48_hour_weekend' | 'up_to_2_weeks',
   });
   const [quickApplySubmitted, setQuickApplySubmitted] = useState(false);
 
-  const handleQuickApplySubmit = (e: React.FormEvent) => {
+  const handleQuickApplySubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!e.currentTarget.checkValidity()) return;
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', {
+        form_name: 'foster_application',
+        foster_length: quickApply.fosterLength,
+      });
+    }
+
     setQuickApplySubmitted(true);
   };
 
@@ -125,7 +140,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             Why Adelaide Shelters Need Your Help
           </h2>
           <p className="text-sm sm:text-base text-stone-600">
-            Across Wingfield, O'Halloran Hill, and regional South Australia, shelters are operating at peak capacity due to rising living pressures.
+            Shelters across South Australia rely on foster carers to give pets a break from the kennel environment.
           </p>
         </div>
 
@@ -134,9 +149,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             <div className="w-12 h-12 rounded-xl bg-[#FDF1E7] text-[#F4A261] flex items-center justify-center font-bold mb-4">
               <Activity className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">114% Shelter Capacity</h3>
+            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">Shelters Need Space</h3>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Shelters across SA frequently have zero empty kennels. Surrendered pets, strays, and court rescues need temporary refuge while awaiting adoption.
+              Surrendered pets, strays, and rescue animals need temporary homes while awaiting adoption, helping shelters care for incoming animals.
             </p>
           </div>
 
@@ -144,9 +159,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             <div className="w-12 h-12 rounded-xl bg-[#EBF3EC] text-[#5E8B60] flex items-center justify-center font-bold mb-4">
               <Clock className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">Kennel Stress & Sensory Overload</h3>
+            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">A Quiet Break from the Kennel</h3>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Even with devoted staff, echoing concrete kennels cause chronic stress. Just 48 hours in a quiet home reduces stress hormones by 65%.
+              Even with devoted staff, noisy kennel environments can be overwhelming. Spending time in a quiet home gives pets space to rest and settle.
             </p>
           </div>
 
@@ -154,9 +169,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             <div className="w-12 h-12 rounded-xl bg-[#FDF1E7] text-[#E76F51] flex items-center justify-center font-bold mb-4">
               <Users className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">3x Higher Adoption Speed</h3>
+            <h3 className="text-lg font-bold text-[#333333] mb-2 font-display">Foster Notes Help Adoption</h3>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Foster carers take everyday photos, write realistic personality notes, and discover if a pet loves cats, kids, or beach swims, helping them get adopted faster.
+              Foster carers take everyday photos, write realistic personality notes, and discover if a pet loves cats, kids, or beach swims, helping shelters match them with adopters.
             </p>
           </div>
         </div>
@@ -202,7 +217,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               <span className="text-2xl font-extrabold text-[#5E8B60] font-display mb-3 block">03.</span>
               <h3 className="font-bold text-base text-[#333333] mb-1">Provide Respite & Love</h3>
               <p className="text-xs sm:text-sm text-stone-600">
-                Enjoy companionship for 48 hours over the weekend, or 1 to 2 weeks of recovery respite. Our 24/7 hotline supports you.
+                Enjoy companionship for 48 hours over the weekend, or 1 to 2 weeks of recovery respite. Our team supports you during your foster.
               </p>
             </div>
 
@@ -226,7 +241,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">Real Adelaide Impact</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">Example Foster Stories</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#333333] font-display mt-1">
               Featured Foster Stories
             </h2>
@@ -261,7 +276,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               </div>
             </div>
             <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
-              <span className="text-stone-500">Adelaide Park Lands walker</span>
+              <span className="text-stone-500">Illustrative example</span>
               <button onClick={() => onNavigate('stories')} className="font-bold text-[#5E8B60] hover:underline">
                 Read full journey →
               </button>
@@ -288,7 +303,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               </div>
             </div>
             <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
-              <span className="text-stone-500">Student foster program</span>
+              <span className="text-stone-500">Illustrative example</span>
               <button onClick={() => onNavigate('stories')} className="font-bold text-[#5E8B60] hover:underline">
                 Read full journey →
               </button>
@@ -347,9 +362,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             </div>
 
             <div className="p-6 bg-white rounded-2xl border border-stone-200 shadow-xs">
-              <h3 className="font-bold text-base text-[#333333] mb-2 font-display">First Priority to Adopt</h3>
+              <h3 className="font-bold text-base text-[#333333] mb-2 font-display">Option to Apply to Adopt</h3>
               <p className="text-xs sm:text-sm text-stone-600">
-                If you find your soulmate pet during placement, foster carers have exclusive right of first refusal before public adoption listings.
+                If you find your soulmate pet during placement, foster carers may be able to apply to adopt before public adoption listings.
               </p>
             </div>
           </div>
@@ -364,7 +379,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
             In Partnership with South Australia’s Animal Shelters
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto mb-8">
-            All pets in our campaign are vetted, vaccinated, and registered with accredited South Australian animal welfare bodies.
+            Partner shelters manage each pet's health care.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -467,7 +482,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               Foster for a Weekend
             </h2>
             <p className="text-sm text-stone-600">
-              100% of approved food, supplies and vet care are covered by our partner shelters.
+              Food, supplies and vet care are covered by our partner shelters.
             </p>
           </div>
 
@@ -476,33 +491,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               <div className="w-16 h-16 mx-auto bg-[#EBF3EC] rounded-full flex items-center justify-center text-[#5E8B60]">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <div className="space-y-1.5">
-                <h3 className="text-xl font-bold text-[#333333] font-display">
-                  Thanks, {quickApply.name}!
-                </h3>
-                <p className="text-sm text-stone-600 max-w-md mx-auto">
-                  We've received your <strong>{quickApply.fosterLength}</strong> foster enquiry for <strong>{quickApply.suburb}</strong>.
-                  {quickApply.hasDog === 'yes'
-                    ? ' Our shelter team will match a foster pet suited to your home and resident dog.'
-                    : ' Our shelter coordinator will be in touch with local matches soon.'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuickApplySubmitted(false);
-                  setQuickApply({
-                    name: '',
-                    email: '',
-                    suburb: '',
-                    hasDog: 'yes',
-                    fosterLength: '48-hour weekend',
-                  });
-                }}
-                className="px-5 py-2.5 text-xs font-bold text-[#5E8B60] bg-[#EBF3EC] hover:bg-[#dceadf] rounded-xl transition-colors"
-              >
-                Submit Another Application
-              </button>
+              <p className="text-base sm:text-lg font-semibold text-[#333333] max-w-md mx-auto">
+                Thanks! Our team will be in touch about next steps.
+              </p>
             </div>
           ) : (
             <form onSubmit={handleQuickApplySubmit} className="space-y-5">
@@ -603,7 +594,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                   <div className="grid grid-cols-2 gap-2">
                     <label
                       className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                        quickApply.fosterLength === '48-hour weekend'
+                        quickApply.fosterLength === '48_hour_weekend'
                           ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
                           : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
                       }`}
@@ -611,16 +602,16 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                       <input
                         type="radio"
                         name="fosterLength"
-                        value="48-hour weekend"
-                        checked={quickApply.fosterLength === '48-hour weekend'}
-                        onChange={() => setQuickApply({ ...quickApply, fosterLength: '48-hour weekend' })}
+                        value="48_hour_weekend"
+                        checked={quickApply.fosterLength === '48_hour_weekend'}
+                        onChange={() => setQuickApply({ ...quickApply, fosterLength: '48_hour_weekend' })}
                         className="sr-only"
                       />
                       <span>48-hour weekend</span>
                     </label>
                     <label
                       className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                        quickApply.fosterLength === 'up to 2 weeks'
+                        quickApply.fosterLength === 'up_to_2_weeks'
                           ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
                           : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
                       }`}
@@ -628,9 +619,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                       <input
                         type="radio"
                         name="fosterLength"
-                        value="up to 2 weeks"
-                        checked={quickApply.fosterLength === 'up to 2 weeks'}
-                        onChange={() => setQuickApply({ ...quickApply, fosterLength: 'up to 2 weeks' })}
+                        value="up_to_2_weeks"
+                        checked={quickApply.fosterLength === 'up_to_2_weeks'}
+                        onChange={() => setQuickApply({ ...quickApply, fosterLength: 'up_to_2_weeks' })}
                         className="sr-only"
                       />
                       <span>Up to 2 weeks</span>
