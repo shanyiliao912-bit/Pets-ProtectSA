@@ -39,6 +39,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
     }
 
     setQuickApplySubmitted(true);
+    window.history.replaceState(null, '', '#thank-you');
   };
 
   return (
