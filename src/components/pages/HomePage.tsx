@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Heart, Sparkles, ShieldCheck, CheckCircle2, ChevronRight, HelpCircle, MapPin, Users, Activity, Clock } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Heart, Sparkles, ShieldCheck, CheckCircle2, ChevronRight, HelpCircle, Users, Activity, Clock, HeartHandshake } from 'lucide-react';
 import { PageId } from '../../types';
 import { FOSTER_STORIES, ADELAIDE_SHELTERS, FAQ_LIST } from '../../data/campaignData';
 import { CAMPAIGN_IMAGES } from '../../assets/images';
@@ -12,6 +12,20 @@ interface Props {
 }
 
 export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpenShelters }) => {
+  const [quickApply, setQuickApply] = useState({
+    name: '',
+    email: '',
+    suburb: '',
+    hasDog: 'yes',
+    fosterLength: '48-hour weekend',
+  });
+  const [quickApplySubmitted, setQuickApplySubmitted] = useState(false);
+
+  const handleQuickApplySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setQuickApplySubmitted(true);
+  };
+
   return (
     <div className="space-y-20 pb-16">
       {/* 1. Hero Section */}
@@ -43,13 +57,13 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                   <span>Take the 60-Sec Match Quiz</span>
                 </button>
 
-                <button
-                  onClick={() => onNavigate('apply')}
+                <a
+                  href="#apply"
                   className="px-6 py-3.5 bg-[#5E8B60] hover:bg-[#3F6341] text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
                 >
                   <Heart className="w-5 h-5 fill-current" />
                   <span>Apply to Foster (Free)</span>
-                </button>
+                </a>
               </div>
 
               {/* Trust Indicators */}
@@ -93,6 +107,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                   <p className="text-[12px] text-stone-600">
                     "Fostering Barney over the long weekend was the best decision of my year. Pure love, zero stress." — Sarah, Norwood
                   </p>
+                  <span className="block text-[10px] font-medium text-stone-500 mt-1">
+                    Sample testimonial
+                  </span>
                 </div>
               </div>
             </div>
@@ -427,15 +444,210 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
                 <Sparkles className="w-5 h-5" />
                 <span>Take the 60-Sec Match Quiz</span>
               </button>
-              <button
-                onClick={() => onNavigate('apply')}
+              <a
+                href="#apply"
                 className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#3F6341] hover:bg-stone-100 font-bold text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <Heart className="w-5 h-5 fill-current" />
                 <span>Apply to Foster Now</span>
-              </button>
+              </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 10. Dedicated Apply to Foster Section */}
+      <section id="apply" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-md">
+          <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5E8B60]">
+              Apply to Foster
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#333333] font-display">
+              Foster for a Weekend
+            </h2>
+            <p className="text-sm text-stone-600">
+              100% of approved food, supplies and vet care are covered by our partner shelters.
+            </p>
+          </div>
+
+          {quickApplySubmitted ? (
+            <div className="text-center py-6 space-y-4">
+              <div className="w-16 h-16 mx-auto bg-[#EBF3EC] rounded-full flex items-center justify-center text-[#5E8B60]">
+                <CheckCircle2 className="w-10 h-10" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-xl font-bold text-[#333333] font-display">
+                  Thanks, {quickApply.name}!
+                </h3>
+                <p className="text-sm text-stone-600 max-w-md mx-auto">
+                  We've received your <strong>{quickApply.fosterLength}</strong> foster enquiry for <strong>{quickApply.suburb}</strong>.
+                  {quickApply.hasDog === 'yes'
+                    ? ' Our shelter team will match a foster pet suited to your home and resident dog.'
+                    : ' Our shelter coordinator will be in touch with local matches soon.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickApplySubmitted(false);
+                  setQuickApply({
+                    name: '',
+                    email: '',
+                    suburb: '',
+                    hasDog: 'yes',
+                    fosterLength: '48-hour weekend',
+                  });
+                }}
+                className="px-5 py-2.5 text-xs font-bold text-[#5E8B60] bg-[#EBF3EC] hover:bg-[#dceadf] rounded-xl transition-colors"
+              >
+                Submit Another Application
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleQuickApplySubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="apply-name" className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Name *
+                  </label>
+                  <input
+                    id="apply-name"
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    value={quickApply.name}
+                    onChange={(e) => setQuickApply({ ...quickApply, name: e.target.value })}
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 bg-[#FFF9F2] focus:outline-hidden focus:border-[#5E8B60]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="apply-email" className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Email *
+                  </label>
+                  <input
+                    id="apply-email"
+                    type="email"
+                    required
+                    placeholder="you@example.com.au"
+                    value={quickApply.email}
+                    onChange={(e) => setQuickApply({ ...quickApply, email: e.target.value })}
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 bg-[#FFF9F2] focus:outline-hidden focus:border-[#5E8B60]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="apply-suburb" className="block text-xs font-semibold text-stone-700 mb-1.5">
+                  Suburb *
+                </label>
+                <input
+                  id="apply-suburb"
+                  type="text"
+                  required
+                  placeholder="e.g. Norwood, Glenelg, Adelaide"
+                  value={quickApply.suburb}
+                  onChange={(e) => setQuickApply({ ...quickApply, suburb: e.target.value })}
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 bg-[#FFF9F2] focus:outline-hidden focus:border-[#5E8B60]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <span className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Do you currently have a dog? *
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label
+                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                        quickApply.hasDog === 'yes'
+                          ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
+                          : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="hasDog"
+                        value="yes"
+                        checked={quickApply.hasDog === 'yes'}
+                        onChange={() => setQuickApply({ ...quickApply, hasDog: 'yes' })}
+                        className="sr-only"
+                      />
+                      <span>Yes</span>
+                    </label>
+                    <label
+                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                        quickApply.hasDog === 'no'
+                          ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
+                          : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="hasDog"
+                        value="no"
+                        checked={quickApply.hasDog === 'no'}
+                        onChange={() => setQuickApply({ ...quickApply, hasDog: 'no' })}
+                        className="sr-only"
+                      />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Preferred foster length *
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label
+                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                        quickApply.fosterLength === '48-hour weekend'
+                          ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
+                          : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="fosterLength"
+                        value="48-hour weekend"
+                        checked={quickApply.fosterLength === '48-hour weekend'}
+                        onChange={() => setQuickApply({ ...quickApply, fosterLength: '48-hour weekend' })}
+                        className="sr-only"
+                      />
+                      <span>48-hour weekend</span>
+                    </label>
+                    <label
+                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                        quickApply.fosterLength === 'up to 2 weeks'
+                          ? 'bg-[#5E8B60] text-white border-[#5E8B60]'
+                          : 'bg-[#FFF9F2] text-stone-700 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="fosterLength"
+                        value="up to 2 weeks"
+                        checked={quickApply.fosterLength === 'up to 2 weeks'}
+                        onChange={() => setQuickApply({ ...quickApply, fosterLength: 'up to 2 weeks' })}
+                        className="sr-only"
+                      />
+                      <span>Up to 2 weeks</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-6 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <HeartHandshake className="w-5 h-5" />
+                <span>Submit Foster Application</span>
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

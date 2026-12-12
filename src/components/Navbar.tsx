@@ -31,7 +31,7 @@ export const Navbar: React.FC<Props> = ({
           <div className="flex items-center gap-2 truncate">
             <span className="w-2 h-2 rounded-full bg-[#F4A261] shrink-0" />
             <span className="truncate">
-              <strong>Adelaide Shelter Alert:</strong> High kennel capacity across Wingfield & O’Halloran Hill. 48-hour weekend respite fosters needed.
+              <strong>Adelaide Foster Notice:</strong> Weekend respite fosters are needed across Adelaide.
             </span>
           </div>
           <div className="flex items-center gap-4 shrink-0 text-[11px] font-semibold">
@@ -118,13 +118,18 @@ export const Navbar: React.FC<Props> = ({
 
           {/* Zone 3: 1 Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => handleNavClick('apply')}
+            <a
+              href="#apply"
+              onClick={() => {
+                if (activePage === 'home') {
+                  document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#5E8B60] hover:bg-[#3F6341] rounded-xl shadow-xs transition-all whitespace-nowrap shrink-0"
             >
               <HeartHandshake className="w-4 h-4" />
               Apply to Foster
-            </button>
+            </a>
 
             {/* Mobile Hamburger Button */}
             <button
@@ -191,15 +196,19 @@ export const Navbar: React.FC<Props> = ({
               <span>Foster Blog & Guide</span>
               <BookOpen className="w-4 h-4 text-[#5E8B60]" />
             </button>
-            <button
-              onClick={() => handleNavClick('apply')}
-              className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-between ${
-                activePage === 'apply' ? 'bg-[#5E8B60] text-white' : 'bg-[#5E8B60] text-white'
-              }`}
+            <a
+              href="#apply"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (activePage === 'home') {
+                  document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-between bg-[#5E8B60] text-white"
             >
               <span>Apply to Foster (Free)</span>
               <HeartHandshake className="w-4 h-4" />
-            </button>
+            </a>
             <div className="pt-2 grid grid-cols-2 gap-2 text-xs font-semibold">
               <button
                 onClick={() => {
@@ -271,15 +280,21 @@ export const Navbar: React.FC<Props> = ({
           <BookOpen className="w-4 h-4 mb-0.5" />
           <span>Blog</span>
         </button>
-        <button
-          onClick={() => handleNavClick('apply')}
+        <a
+          href="#apply"
+          onClick={() => {
+            setMobileMenuOpen(false);
+            if (activePage === 'home') {
+              document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }}
           className={`flex flex-col items-center py-1 px-2 text-[10px] font-bold ${
             activePage === 'apply' ? 'text-[#E76F51]' : 'text-[#F4A261]'
           }`}
         >
           <HeartHandshake className="w-4 h-4 mb-0.5" />
           <span>Apply</span>
-        </button>
+        </a>
       </div>
     </>
   );

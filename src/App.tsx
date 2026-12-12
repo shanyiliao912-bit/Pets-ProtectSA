@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { PageId } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -8,7 +8,6 @@ import { MatchQuizPage } from './components/pages/MatchQuizPage';
 import { OutdoorVolunteeringPage } from './components/pages/OutdoorVolunteeringPage';
 import { FosterStoriesPage } from './components/pages/FosterStoriesPage';
 import { BlogPage } from './components/pages/BlogPage';
-import { ApplyPage } from './components/pages/ApplyPage';
 import { EligibilityModal } from './components/EligibilityModal';
 import { ShelterDirectoryModal } from './components/ShelterDirectoryModal';
 import { ContactModal } from './components/ContactModal';
@@ -18,37 +17,60 @@ export default function App() {
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
   const [sheltersOpen, setSheltersOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [prefilledPreference, setPrefilledPreference] = useState<string | undefined>(undefined);
-  const [prefilledShelter, setPrefilledShelter] = useState<string | undefined>(undefined);
 
-  // Sync hash routing
+  const scrollToApplySection = useCallback(() => {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const el = document.getElementById('apply');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    });
+  }, []);
+
+  // Sync hash routing on load and hashchange without modifying query string parameters
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = ['home', 'how-it-works', 'quiz', 'outdoor', 'stories', 'blog', 'apply'];
-      if (validPages.includes(hash)) {
-        setActivePage(hash);
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'apply') {
+        setActivePage('home');
+        scrollToApplySection();
+        return;
+      }
+
+      const validPages: PageId[] = ['home', 'how-it-works', 'quiz', 'outdoor', 'stories', 'blog'];
+      if (validPages.includes(hash as PageId)) {
+        setActivePage(hash as PageId);
       }
     };
 
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [scrollToApplySection]);
 
   const navigateTo = (page: PageId) => {
+    if (page === 'apply') {
+      setActivePage('home');
+      if (window.location.hash !== '#apply') {
+        window.location.hash = 'apply';
+      } else {
+        scrollToApplySection();
+      }
+      return;
+    }
+
     setActivePage(page);
     window.location.hash = page;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleApplyWithMatch = (matchTitle: string) => {
-    setPrefilledPreference(matchTitle);
+  const handleApplyWithMatch = () => {
     navigateTo('apply');
   };
 
-  const handleApplyForShelter = (shelterName: string) => {
-    setPrefilledShelter(shelterName);
+  const handleApplyForShelter = () => {
     navigateTo('apply');
   };
 
@@ -104,14 +126,6 @@ export default function App() {
           <BlogPage
             onNavigate={navigateTo}
             onOpenShelters={() => setSheltersOpen(true)}
-          />
-        )}
-
-        {activePage === 'apply' && (
-          <ApplyPage
-            onNavigate={navigateTo}
-            prefilledPreference={prefilledPreference}
-            prefilledShelter={prefilledShelter}
           />
         )}
       </main>
