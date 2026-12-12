@@ -34,7 +34,7 @@ export default function App() {
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
   const [sheltersOpen, setSheltersOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const previousPageRef = useRef<PageId>(activePage);
+  const lastTrackedPageRef = useRef<PageId | null>(null);
 
   const scrollToApplySection = useCallback(() => {
     requestAnimationFrame(() => {
@@ -70,10 +70,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [scrollToApplySection]);
 
-  // Track SPA page navigation in GA4 without sending a duplicate page_view on initial load
+  // Track initial load and SPA page navigation in GA4 with consistent page_title ("Home" for homepage)
   useEffect(() => {
-    if (previousPageRef.current === activePage) return;
-    previousPageRef.current = activePage;
+    if (lastTrackedPageRef.current === activePage) return;
+    lastTrackedPageRef.current = activePage;
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
