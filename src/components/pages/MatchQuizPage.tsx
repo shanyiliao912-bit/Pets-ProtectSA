@@ -333,13 +333,19 @@ export const MatchQuizPage: React.FC<Props> = ({ onNavigate, onApplyWithMatch })
 
           {/* Actions */}
           <div className="pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-center gap-3">
-            <button
-              onClick={() => onApplyWithMatch(result.profileTitle)}
+            <a
+              href="#apply"
+              onClick={(e) => {
+                if (window.location.hash === '#apply') {
+                  e.preventDefault();
+                  onApplyWithMatch(result.profileTitle);
+                }
+              }}
               className="w-full sm:flex-1 py-3.5 px-6 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
             >
-              <span>Apply With This Matched Profile</span>
+              <span>Apply to Foster</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
             <button
               onClick={handleRestart}
               className="w-full sm:w-auto py-3.5 px-6 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"

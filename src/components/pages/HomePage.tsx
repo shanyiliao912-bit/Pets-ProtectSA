@@ -65,21 +65,21 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
 
               {/* Primary CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button
-                  onClick={() => onNavigate('quiz')}
-                  className="px-6 py-3.5 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
-                >
-                  <Sparkles className="w-5 h-5" />
-                  <span>Take the 60-Sec Match Quiz</span>
-                </button>
-
                 <a
                   href="#apply"
-                  className="px-6 py-3.5 bg-[#5E8B60] hover:bg-[#3F6341] text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+                  className="px-6 py-3.5 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
                 >
                   <Heart className="w-5 h-5 fill-current" />
                   <span>Apply to Foster (Free)</span>
                 </a>
+
+                <button
+                  onClick={() => onNavigate('quiz')}
+                  className="px-6 py-3.5 bg-white hover:bg-[#EBF3EC] border-2 border-[#5E8B60] text-[#5E8B60] font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  <span>Not sure? Take the 60-Sec Match Quiz</span>
+                </button>
               </div>
 
               {/* Trust Indicators */}
@@ -453,20 +453,20 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onOpenEligibility, onOpe
               It takes just 2 minutes to apply. We'll match you with a dog or cat tailored to your space, routine, and weekend plans.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-              <button
-                onClick={() => onNavigate('quiz')}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>Take the 60-Sec Match Quiz</span>
-              </button>
               <a
                 href="#apply"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#3F6341] hover:bg-stone-100 font-bold text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#F4A261] hover:bg-[#e76f51] text-white font-bold text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <Heart className="w-5 h-5 fill-current" />
                 <span>Apply to Foster Now</span>
               </a>
+              <button
+                onClick={() => onNavigate('quiz')}
+                className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-[#EBF3EC] border-2 border-[#5E8B60] text-[#5E8B60] font-bold text-base rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <Sparkles className="w-5 h-5" />
+                <span>Not sure? Take the Match Quiz</span>
+              </button>
             </div>
           </div>
         </div>
